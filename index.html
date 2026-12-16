@@ -1,51 +1,43 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Native Ukrainian Token — Національний токен єдності</title>
-  <meta name="description" content="Native Ukrainian Token — інструмент національної консолідації, глибокої дискусії та економічних експериментів. Кожен українець отримує безкоштовний токен.">
+  <title>War Crimes Watch — Документация военных преступлений</title>
+  <meta name="description" content="War Crimes Watch — платформа для документирования военных преступлений на основе проверенных источников.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #121519;
-      --bg-soft: #191d22;
-      --bg-card: #1c2128;
-      --yellow: #FCD446;
-      --gold: #E2A42C;
-      --pale: #FBE89C;
-      --text: #F5F1E6;
-      --muted: #B8B2A3;
-      --line: rgba(252, 212, 70, 0.18);
-      --radius: 18px;
-      --text-body: #D9D4C8;
-      --surface-alt: #181c22;
-      --surface-grad-a: #1e232b;
-      --surface-grad-b: #181c22;
-      --header-bg: rgba(18, 21, 25, 0.72);
+      --bg: #101214;
+      --bg-soft: #171a1d;
+      --card: #1b1f23;
+      --line: rgba(255,255,255,0.08);
+      --text: #F2EFEA;
+      --muted: #B8B4AC;
+      --accent: #C84B3A;
+      --accent-soft: #E06A5A;
+      --paper: #E8E2D8;
+      --text-body: #D6D1C9;
+      --surface-alt: rgba(255,255,255,0.02);
       --shadow: rgba(0,0,0,0.25);
+      --radius: 16px;
     }
-
     [data-theme="light"] {
-      --bg: #F6F1E3;
-      --bg-soft: #EFE6C8;
-      --bg-card: #FFFDF8;
-      --yellow: #C98900;
-      --gold: #A86D00;
-      --pale: #7A5200;
-      --text: #121519;
-      --muted: #4E5661;
-      --line: rgba(18, 21, 25, 0.14);
-      --text-body: #2C3138;
-      --surface-alt: #FBF6E8;
-      --surface-grad-a: #FFFDF8;
-      --surface-grad-b: #F3EAD2;
-      --header-bg: rgba(246, 241, 227, 0.88);
-      --shadow: rgba(18, 21, 25, 0.08);
+      --bg: #F6F3EE;
+      --bg-soft: #EFEBE4;
+      --card: #FFFDFB;
+      --line: rgba(16,18,20,0.10);
+      --text: #16181B;
+      --muted: #5A5F66;
+      --accent: #B83F30;
+      --accent-soft: #A93A2C;
+      --paper: #1A1D20;
+      --text-body: #3A3F46;
+      --surface-alt: rgba(16,18,20,0.02);
+      --shadow: rgba(16,18,20,0.08);
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -53,1007 +45,362 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
+      line-height: 1.65;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
-    /* Subtle background texture */
     body::before {
       content: '';
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      inset: 0;
       background:
-        radial-gradient(ellipse 900px 500px at 15% -10%, rgba(252, 212, 70, 0.13), transparent 70%),
-        radial-gradient(ellipse 700px 500px at 85% 20%, rgba(226, 164, 44, 0.10), transparent 70%),
-        radial-gradient(ellipse 600px 600px at 50% 100%, rgba(252, 212, 70, 0.06), transparent 70%);
+        radial-gradient(ellipse 800px 420px at 10% -5%, rgba(200,75,58,0.12), transparent 70%),
+        radial-gradient(ellipse 700px 500px at 90% 10%, rgba(200,75,58,0.06), transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
-
-    .container {
-      width: min(1160px, calc(100% - 48px));
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
+    [data-theme="light"] body::before {
+      background:
+        radial-gradient(ellipse 800px 420px at 10% -5%, rgba(184,63,48,0.08), transparent 70%),
+        radial-gradient(ellipse 700px 500px at 90% 10%, rgba(184,63,48,0.04), transparent 70%);
     }
-
-    /* Header */
-    header {
-      padding: 28px 0;
-      position: relative;
-      z-index: 2;
+    .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; position: relative; z-index: 1; }
+    header { padding: 28px 0; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+    .logo {
+      width: 52px; height: 52px; border-radius: 12px; background: var(--bg-soft);
+      border: 1px solid rgba(200,75,58,0.45); display: grid; place-items: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 17px;
+      letter-spacing: 0.02em; color: var(--paper); position: relative; flex-shrink: 0;
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--yellow), var(--gold));
-      display: grid;
-      place-items: center;
-      color: #121519;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-    }
-    .brand-name {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      line-height: 1.2;
-    }
-    .brand-name span {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-      margin-top: 3px;
-      font-family: 'Inter', sans-serif;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .logo::after { content: ''; position: absolute; bottom: 8px; left: 10px; right: 10px; height: 2px; background: var(--accent); border-radius: 2px; }
+    .brand-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; }
+    .brand-name span { display: block; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; margin-top: 4px; text-transform: none; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 14px;
-      border-radius: 10px;
-      transition: color 0.2s, background 0.2s;
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      padding: 10px 14px; border-radius: 10px; transition: color 0.2s, background 0.2s;
     }
-    .nav-links a:hover {
-      color: var(--yellow);
-      background: rgba(252, 212, 70, 0.06);
-    }
-    .nav-links .pill {
-      color: #121519;
-      background: var(--yellow);
-      font-weight: 600;
-      margin-left: 6px;
-    }
-    .nav-links .pill:hover {
-      background: var(--pale);
-      color: #121519;
-    }
+    .nav-links a:hover { color: var(--text); background: rgba(128,128,128,0.08); }
+    .nav-links a.cta { color: var(--text); border: 1px solid rgba(200,75,58,0.5); background: rgba(200,75,58,0.08); }
+    .nav-links a.cta:hover { background: rgba(200,75,58,0.16); }
 
-    /* Theme toggle */
-    .theme-toggle {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid rgba(251, 232, 156, 0.28);
-      background: rgba(252, 212, 70, 0.06);
-      color: var(--yellow);
-      display: inline-grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
-      margin-left: 4px;
-      padding: 0;
+    .toggle-btn {
+      min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: transparent; color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s;
     }
-    .theme-toggle:hover {
-      background: rgba(252, 212, 70, 0.12);
-      border-color: rgba(252, 212, 70, 0.5);
-      transform: translateY(-1px);
+    .toggle-btn:hover { background: rgba(128,128,128,0.08); transform: translateY(-1px); }
+    .toggle-btn svg { width: 18px; height: 18px; display: block; }
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="light"] .icon-sun { display: block; }
+    [data-theme="light"] .icon-moon { display: none; }
+    .lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: transparent; }
+    .lang-btn {
+      padding: 8px 10px; border: 0; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 700; font-family: 'Inter', sans-serif; border-radius: 7px; cursor: pointer;
+      letter-spacing: 0.04em;
     }
-    .theme-toggle svg { width: 20px; height: 20px; display: block; }
-    .theme-toggle .icon-sun { display: none; }
-    .theme-toggle .icon-moon { display: block; }
-    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
-    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
-    [data-theme="light"] .theme-toggle {
-      border-color: rgba(18, 21, 25, 0.18);
-      background: rgba(18, 21, 25, 0.04);
-      color: var(--gold);
-    }
-    [data-theme="light"] .about-card,
-    [data-theme="light"] .step,
-    [data-theme="light"] .socials-box,
-    [data-theme="light"] .wallets-card {
-      border-color: rgba(18, 21, 25, 0.10);
-    }
-    [data-theme="light"] .about-card,
-    [data-theme="light"] .step {
-      background: var(--bg-card);
-    }
-    [data-theme="light"] .wallet-list li {
-      background: rgba(18,21,25,0.025);
-      border-color: rgba(18,21,25,0.08);
-    }
-    [data-theme="light"] .social-link {
-      border-color: rgba(18,21,25,0.16);
-      background: rgba(18,21,25,0.02);
-    }
-    [data-theme="light"] .social-link:hover {
-      background: rgba(201, 137, 0, 0.08);
-      border-color: rgba(168, 109, 0, 0.35);
-    }
-    [data-theme="light"] footer {
-      border-top-color: rgba(18,21,25,0.1);
-    }
-    [data-theme="light"] .divider {
-      background: linear-gradient(90deg, transparent, rgba(18,21,25,0.18), transparent);
-    }
-    [data-theme="light"] .stat-card::before {
-      background: radial-gradient(circle at 30% 30%, rgba(201, 137, 0, 0.18), rgba(168, 109, 0, 0.04) 60%, transparent 70%);
-    }
+    .lang-btn.active { background: rgba(200,75,58,0.12); color: var(--text); }
+    .lang-btn:hover { color: var(--text); }
 
     /* Hero */
-    .hero {
-      padding: 56px 0 40px;
-      position: relative;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 40px;
-      align-items: end;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--pale);
-      margin-bottom: 28px;
-      font-family: 'Inter', sans-serif;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 32px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--yellow), var(--gold));
-      border-radius: 2px;
-      flex-shrink: 0;
-    }
-    h1 {
+    .hero { padding: 72px 0 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 26px; }
+    .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--accent); border-radius: 2px; }
+    h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(38px, 6vw, 74px); line-height: 0.98; font-weight: 900; margin: 0 0 26px; letter-spacing: -0.03em; max-width: 860px; }
+    h1 .red { color: var(--accent-soft); }
+    .hero-lead { font-size: 19px; line-height: 1.8; color: var(--text-body); max-width: 720px; margin: 0 0 22px; }
+    .hero-statement {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(40px, 6.2vw, 78px);
-      line-height: 0.98;
-      font-weight: 900;
-      margin: 0 0 28px;
-      letter-spacing: -0.03em;
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 800;
+      color: var(--accent-soft);
+      margin: 0 0 34px;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
       max-width: 760px;
     }
-    h1 .accent {
-      color: var(--yellow);
-      position: relative;
-    }
-    .hero-lead {
-      font-size: 18px;
-      line-height: 1.75;
-      color: var(--text-body);
-      max-width: 640px;
-      margin: 0 0 36px;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 28px;
-      border-radius: 12px;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: var(--yellow);
-      color: #121519;
-      box-shadow: 0 8px 28px rgba(252, 212, 70, 0.22);
-    }
-    .btn-primary:hover {
-      background: var(--pale);
-      box-shadow: 0 10px 32px rgba(252, 212, 70, 0.30);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid rgba(251, 232, 156, 0.35);
-    }
-    .btn-outline:hover {
-      border-color: var(--yellow);
-      background: rgba(252, 212, 70, 0.06);
-    }
-    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #b84233; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn-outline:hover { border-color: rgba(200,75,58,0.35); background: rgba(128,128,128,0.04); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 52px; padding-top: 34px; border-top: 1px solid var(--line); }
+    .stat { padding: 10px 0; }
+    .stat-value { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; }
+    .stat-label { font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 280px; }
 
-    /* Big number block */
-    .stat-card {
-      background: linear-gradient(180deg, var(--surface-grad-a), var(--surface-grad-b));
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 40px 36px 36px;
-      position: relative;
-      overflow: hidden;
-      min-height: 340px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      box-shadow: 0 20px 60px var(--shadow);
-    }
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      top: -120px;
-      right: -80px;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(252, 212, 70, 0.35), rgba(226, 164, 44, 0.05) 60%, transparent 70%);
-      filter: blur(2px);
-    }
-    .stat-card::after {
-      content: '';
-      position: absolute;
-      top: 28px;
-      right: 28px;
-      width: 140px;
-      height: 140px;
-      border: 1px solid rgba(252, 212, 70, 0.20);
-      border-radius: 50%;
-    }
-    .stat-label {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--pale);
-      margin-bottom: 18px;
-      position: relative;
-    }
-    .stat-number {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(34px, 3.8vw, 58px);
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      color: var(--yellow);
-      margin: 0 0 20px;
-      position: relative;
-      word-break: break-word;
-    }
-    .stat-number .dots {
-      color: var(--gold);
-    }
-    .stat-caption {
-      font-size: 16px;
-      color: var(--text-body);
-      margin: 0;
-      max-width: 340px;
-      line-height: 1.7;
-      position: relative;
-    }
-    .stat-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 24px;
-      padding: 10px 14px;
-      background: rgba(252, 212, 70, 0.08);
-      border: 1px solid rgba(252, 212, 70, 0.18);
-      border-radius: 10px;
-      font-size: 13px;
-      color: var(--pale);
-      font-weight: 500;
-      width: fit-content;
-      position: relative;
-    }
-    .stat-badge .dot {
-      width: 7px;
-      height: 7px;
-      background: var(--yellow);
-      border-radius: 50%;
-      box-shadow: 0 0 0 4px rgba(252, 212, 70, 0.12);
-    }
+    section { padding: 72px 0; position: relative; }
+    .section-label { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 18px; font-family: 'Montserrat', sans-serif; }
+    .section-label::before { content: ''; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+    h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.1; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em; max-width: 760px; }
+    .section-lead { font-size: 17px; color: var(--text-body); max-width: 720px; margin: 0 0 36px; line-height: 1.8; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; box-shadow: 0 8px 24px var(--shadow); }
+    .card-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(200,75,58,0.1); border: 1px solid rgba(200,75,58,0.2); display: grid; place-items: center; color: var(--accent-soft); margin-bottom: 20px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px; }
+    .card h3 { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 700; margin: 0 0 10px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
 
-    /* Divider */
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(252, 212, 70, 0.28), transparent);
-      margin: 10px 0 0;
-    }
+    .cases { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .case-list { display: flex; flex-direction: column; gap: 16px; }
+    .case { display: grid; grid-template-columns: 180px 1fr auto; gap: 24px; align-items: start; padding: 24px 24px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 14px; }
+    .case-meta { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .case-meta .tag { display: inline-block; padding: 5px 10px; background: rgba(200,75,58,0.1); border: 1px solid rgba(200,75,58,0.2); color: var(--accent-soft); border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+    .case h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; margin: 0 0 8px; font-weight: 700; }
+    .case p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; max-width: 700px; }
+    .case-status { font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; white-space: nowrap; }
+    .placeholder-note { margin-top: 22px; padding: 18px 20px; background: rgba(200,75,58,0.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; color: var(--text-body); font-size: 14px; line-height: 1.75; }
 
-    /* Sections */
-    section {
-      padding: 72px 0;
-      position: relative;
-    }
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 18px;
-      font-family: 'Montserrat', sans-serif;
-    }
-    .section-label::before {
-      content: '';
-      width: 24px;
-      height: 2px;
-      background: var(--gold);
-      border-radius: 2px;
-    }
-    h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(30px, 4.2vw, 52px);
-      line-height: 1.1;
-      font-weight: 800;
-      margin: 0 0 24px;
-      letter-spacing: -0.02em;
-      max-width: 760px;
-    }
-    .section-lead {
-      font-size: 18px;
-      color: var(--text-body);
-      max-width: 700px;
-      margin: 0 0 20px;
-      line-height: 1.8;
-    }
+    .principles-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .principle { display: flex; gap: 16px; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .principle-num { width: 36px; height: 36px; border-radius: 9px; background: rgba(200,75,58,0.1); color: var(--accent-soft); display: grid; place-items: center; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+    .principle h3 { margin: 0 0 6px; font-size: 16px; font-family: 'Montserrat', sans-serif; font-weight: 700; }
+    .principle p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.7; }
 
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 28px;
-      margin-top: 44px;
-    }
-    .about-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: var(--radius);
-      padding: 32px 30px;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .about-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(252, 212, 70, 0.22);
-    }
-    .about-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: rgba(252, 212, 70, 0.1);
-      border: 1px solid rgba(252, 212, 70, 0.18);
-      display: grid;
-      place-items: center;
-      margin-bottom: 22px;
-      color: var(--yellow);
-    }
-    .about-icon svg { width: 24px; height: 24px; }
-    .about-card h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      margin: 0 0 12px;
-      letter-spacing: -0.01em;
-    }
-    .about-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.75;
-    }
+    .report-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 36px; box-shadow: 0 8px 24px var(--shadow); }
+    .report-box p { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+    .report-box ul { margin: 0; padding-left: 18px; color: var(--text-body); line-height: 1.9; }
+    .report-box li { margin-bottom: 6px; }
+    .contact-panel { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+    .contact-panel h3 { margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 20px; }
+    .contact-panel p { margin: 0 0 20px; font-size: 14px; }
+    .contact-line { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .contact-line:last-of-type { border-bottom: none; margin-bottom: 18px; }
+    .contact-line span { color: var(--muted); min-width: 72px; }
+    .contact-line a { color: var(--text); text-decoration: none; }
+    .contact-line a:hover { color: var(--accent-soft); }
 
-    /* Manifesto band */
-    .manifesto {
-      padding: 28px 0 10px;
-    }
-    .manifesto-box {
-      background: linear-gradient(135deg, rgba(252, 212, 70, 0.10), rgba(226, 164, 44, 0.04));
-      border: 1px solid rgba(252, 212, 70, 0.22);
-      border-radius: 24px;
-      padding: 44px 40px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .manifesto-mark {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 72px;
-      line-height: 0.8;
-      font-weight: 900;
-      color: var(--yellow);
-      opacity: 0.9;
-    }
-    .manifesto-text {
-      font-size: clamp(20px, 2.6vw, 30px);
-      line-height: 1.6;
-      color: var(--text);
-      margin: 0;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      max-width: 920px;
-    }
-    .manifesto-text em {
-      color: var(--yellow);
-      font-style: normal;
-    }
+    footer { padding: 34px 0 44px; border-top: 1px solid var(--line); position: relative; z-index: 1; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+    .footer-brand { font-family: 'Montserrat', sans-serif; font-weight: 800; margin-bottom: 8px; }
+    .footer-brand span { color: var(--accent-soft); }
+    .footer-left p { margin: 0; color: var(--muted); font-size: 14px; max-width: 560px; line-height: 1.7; }
+    .footer-right { font-size: 13px; color: var(--muted); line-height: 1.9; text-align: right; }
 
-    /* Claim section */
-    .claim {
-      padding-top: 56px;
+    @media (max-width: 960px) {
+      .grid-3, .principles-list, .report-box { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; gap: 8px; }
+      .case { grid-template-columns: 1fr; gap: 12px; }
+      .case-status { width: fit-content; }
     }
-    .claim-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: 32px;
-      align-items: stretch;
-      margin-top: 40px;
-    }
-    .claim-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .step {
-      display: flex;
-      gap: 18px;
-      padding: 22px 22px;
-      background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      align-items: flex-start;
-    }
-    .step-num {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(252, 212, 70, 0.12);
-      border: 1px solid rgba(252, 212, 70, 0.25);
-      color: var(--yellow);
-      display: grid;
-      place-items: center;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-    .step h3 {
-      margin: 0 0 6px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .step p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-    .step a {
-      color: var(--pale);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .step a:hover { color: var(--yellow); }
-
-    .wallets-card {
-      background: linear-gradient(180deg, var(--surface-grad-a), var(--surface-grad-b));
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 34px 30px;
-    }
-    .wallets-card h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      margin: 0 0 10px;
-    }
-    .wallets-card > p {
-      color: var(--muted);
-      margin: 0 0 24px;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-    .wallet-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .wallet-list li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 16px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 12px;
-      flex-wrap: wrap;
-    }
-    .wallet-name {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--text);
-    }
-    .wallet-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(252, 212, 70, 0.12);
-      color: var(--yellow);
-      display: grid;
-      place-items: center;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-    .wallet-tag {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 5px 10px;
-      background: rgba(255,255,255,0.04);
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .wallet-note {
-      margin-top: 22px;
-      padding: 16px 18px;
-      background: rgba(252, 212, 70, 0.06);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 10px 10px 0;
-      font-size: 14px;
-      color: var(--text-body);
-      line-height: 1.7;
-    }
-    .wallet-note strong { color: var(--pale); }
-
-    .claim-cta {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .claim-cta p {
-      margin: 0 0 16px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .tg-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 22px;
-      background: transparent;
-      border: 1px solid rgba(252, 212, 70, 0.45);
-      color: var(--yellow);
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      transition: all 0.2s;
-    }
-    .tg-btn:hover {
-      background: rgba(252, 212, 70, 0.1);
-      transform: translateY(-1px);
-    }
-    .tg-btn svg { width: 20px; height: 20px; }
-
-    /* Socials */
-    .socials {
-      padding: 40px 0 72px;
-    }
-    .socials-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      padding: 34px 36px;
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      flex-wrap: wrap;
-    }
-    .socials-box h2 {
-      font-size: clamp(24px, 3vw, 34px);
-      margin: 0 0 8px;
-      max-width: none;
-    }
-    .socials-box p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-    .social-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 22px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      border: 1px solid rgba(252, 212, 70, 0.25);
-      color: var(--text);
-      background: rgba(252, 212, 70, 0.04);
-      transition: all 0.2s;
-      min-width: 220px;
-    }
-    .social-link:hover {
-      background: rgba(252, 212, 70, 0.10);
-      border-color: rgba(252, 212, 70, 0.5);
-      transform: translateY(-2px);
-    }
-    .social-link .icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(252, 212, 70, 0.12);
-      color: var(--yellow);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .social-link .icon svg { width: 20px; height: 20px; }
-    .social-link .label small {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    /* Footer */
-    footer {
-      padding: 32px 0 44px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      position: relative;
-      z-index: 1;
-    }
-    .footer-inner {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .footer-brand {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-    .footer-brand span { color: var(--yellow); }
-    .footer-left p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 520px;
-      line-height: 1.7;
-    }
-    .footer-right {
-      text-align: right;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-    .footer-right a {
-      color: var(--pale);
-      text-decoration: none;
-    }
-    .footer-right a:hover { color: var(--yellow); }
-
-    /* Responsive */
-    @media (max-width: 980px) {
-      .hero-grid,
-      .about-grid,
-      .claim-grid {
-        grid-template-columns: 1fr;
-      }
-      .stat-card { min-height: 280px; }
-      .hero { padding-top: 32px; }
-    }
-    @media (max-width: 680px) {
-      .container { width: min(1160px, calc(100% - 40px)); }
-      .manifesto-box {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 32px 26px;
-      }
-      .manifesto-mark { font-size: 56px; }
-      .socials-box { padding: 28px 24px; }
-      .social-link { width: 100%; min-width: 0; }
+    @media (max-width: 720px) {
+      .container { width: min(1120px, calc(100% - 40px)); }
+      .hero { padding-top: 48px; }
+      .report-box { padding: 26px; }
       .footer-right { text-align: left; }
-      .nav-links a.hide-mobile { display: none; }
-      .stat-card { padding: 32px 26px; }
-      .wallets-card { padding: 28px 22px; }
+      .nav { align-items: flex-start; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#top" aria-label="Native Ukrainian Token">
-        <div class="brand-mark">NU</div>
+      <a class="brand" href="#top" aria-label="War Crimes Watch">
+        <div class="logo">WCW</div>
         <div class="brand-name">
-          Native Ukrainian Token
-          <span>Національний токен єдності</span>
+          War Crimes Watch
+          <span data-i18n="brandTag">Учёт. Документы. Память.</span>
         </div>
       </a>
-      <nav class="nav-links" aria-label="Головна навігація">
-        <a class="hide-mobile" href="#about">Суть</a>
-        <a class="hide-mobile" href="#claim">Як отримати</a>
-        <a href="https://x.com/NativeUAH" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Перемкнути тему" aria-pressed="false" title="Перемкнути тему">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2.5 12H5M19 12h2.5M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#about" data-i18n="navAbout">О проекте</a>
+        <a href="#cases" data-i18n="navCases">Случаи</a>
+        <a href="#principles" data-i18n="navPrinciples">Принципы</a>
+        <a class="cta" href="#report" data-i18n="navReport">Сообщить</a>
+        <div class="lang-switch" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="ru">RU</button>
+          <button class="lang-btn" type="button" data-lang="ua">UA</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
+        <button class="toggle-btn" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Переключить тему">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2.5 12H5M19 12h2.5M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
-        <a class="pill" href="#claim">Отримати токен</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Побудовано на Solana</div>
-          <h1>Native <span class="accent">Ukrainian</span> Token</h1>
-          <p class="hero-lead">
-            Нативний український токен — інструмент національної консолідації, глибокої дискусії
-            та економічних експериментів. Токен, який належить кожному українцю.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#claim">
-              Отримати свій токен
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn-outline" href="#about">Дізнатися більше</a>
+      <div class="container">
+        <div class="eyebrow" data-i18n="eyebrow">Независимая документация</div>
+        <h1><span data-i18n="heroTitleA">Фиксируем </span><span class="red" data-i18n="heroTitleB">военные преступления</span><span data-i18n="heroTitleC">, чтобы правда имела доказательства.</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">War Crimes Watch — платформа для систематического учёта военных преступлений. Мы собираем, структурируем и публикуем информацию на основе проверенных источников, чтобы задокументированные факты работали на справедливость.</p>
+        <p class="hero-statement" data-i18n="heroStatement">Военные преступления не имеют срока давности.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cases" data-i18n="heroBtnCases">Смотреть случаи</a>
+          <a class="btn btn-outline" href="#principles" data-i18n="heroBtnPrinciples">Наши принципы</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value" data-i18n="stat1Value">Факты</div>
+            <div class="stat-label" data-i18n="stat1Label">Только проверенная информация со ссылками на источники и документы.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-i18n="stat2Value">Контекст</div>
+            <div class="stat-label" data-i18n="stat2Label">Каждый случай описывается с датой, местом, обстоятельствами и правовой квалификацией.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-i18n="stat3Value">Ответственность</div>
+            <div class="stat-label" data-i18n="stat3Label">Документация ведётся с уважением к жертвам и презумпцией невиновности.</div>
           </div>
         </div>
-
-        <div class="stat-card" aria-label="Ключове число токена">
-          <div class="stat-label">Нас:</div>
-          <p class="stat-number">52<span class="dots">.</span>000<span class="dots">.</span>000</p>
-          <p class="stat-caption">
-            Символ 52 мільйонів українців — у країні та по всьому світу. Кожен голос має вагу.
-          </p>
-          <div class="stat-badge"><span class="dot"></span>Один народ. Один токен.</div>
-        </div>
       </div>
     </section>
 
-    <div class="container"><div class="divider"></div></div>
-
-    <!-- MANIFESTO -->
-    <section class="manifesto" aria-label="Маніфест">
-      <div class="container">
-        <div class="manifesto-box">
-          <div class="manifesto-mark">“</div>
-          <p class="manifesto-text">
-            Кожен українець отримує <em>безкоштовний токен</em>, забезпечений економічним потенціалом
-            і талантом жителів нашої країни.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
     <section id="about">
       <div class="container">
-        <div class="section-label">Суть проєкту</div>
-        <h2>Більше, ніж токен. <span style="color: var(--yellow);">Спільна основа.</span></h2>
-        <p class="section-lead">
-          Ми випустили нативний український токен як інструмент національної консолідації,
-          глибокої дискусії та економічних експериментів. Це простий і прозорий спосіб об'єднати
-          людей навколо спільних ідей та дій.
-        </p>
+        <div class="section-label" data-i18n="aboutLabel">О проекте</div>
+        <h2 data-i18n="aboutTitle">Зачем это нужно</h2>
+        <p class="section-lead" data-i18n="aboutLead">Военные преступления не должны исчезать в потоке новостей. Системная документация сохраняет свидетельства, помогает журналистам, правозащитникам и следователям, а также не даёт исказить историю.</p>
 
-        <div class="about-grid">
-          <div class="about-card">
-            <div class="about-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Національна консолідація</h3>
-            <p>Токен створює спільний простір для українців у всьому світі — точку дотику, яка не залежить від кордонів, платформ чи обставин.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">01</div>
+            <h3 data-i18n="card1Title">Документирование</h3>
+            <p data-i18n="card1Text">Фиксируем события, обстоятельства, последствия и доступные доказательства в едином структурированном формате.</p>
           </div>
-
-          <div class="about-card">
-            <div class="about-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Глибока дискусія</h3>
-            <p>Ми віримо в силу розмови. Токен — привід і механізм для чесного діалогу про майбутнє, цінності та рішення, які нас формують.</p>
+          <div class="card">
+            <div class="card-icon">02</div>
+            <h3 data-i18n="card2Title">Верификация</h3>
+            <p data-i18n="card2Text">Каждая запись сопровождается источниками: официальные отчёты, свидетельства, фото/видео материалы, OSINT-данные.</p>
           </div>
-
-          <div class="about-card">
-            <div class="about-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3v18h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 16 4-6 4 3 5-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Економічні експерименти</h3>
-            <p>Відкритий простір для нових економічних моделей, ініціатив та спільних проєктів, де участь кожного має реальне значення.</p>
-          </div>
-
-          <div class="about-card">
-            <div class="about-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s8-3 8-10V7l-8-4-8 4v5c0 7 8 10 8 10Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Забезпечений талантом</h3>
-            <p>Цінність токена — у людях. Він забезпечений економічним потенціалом, енергією та талантом українців, де б вони не були.</p>
+          <div class="card">
+            <div class="card-icon">03</div>
+            <h3 data-i18n="card3Title">Публичный учёт</h3>
+            <p data-i18n="card3Text">Открытый реестр случаев для общества, медиа и правозащитных инициатив.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="container"><div class="divider"></div></div>
-
-    <!-- CLAIM -->
-    <section class="claim" id="claim">
+    <section class="cases" id="cases">
       <div class="container">
-        <div class="section-label">Отримати токен</div>
-        <h2>Ваш токен чекає. <span style="color: var(--yellow);">Це просто.</span></h2>
-        <p class="section-lead">
-          Кожен українець може отримати свій Native Ukrainian Token безкоштовно.
-          Потрібен лише Solana-гаманець і кілька хвилин.
-        </p>
+        <div class="section-label" data-i18n="casesLabel">Реестр случаев</div>
+        <h2 data-i18n="casesTitle">Задокументированные случаи</h2>
+        <p class="section-lead" data-i18n="casesLead">Ниже — структура записей. Добавляйте новые случаи по единому шаблону, чтобы реестр оставался понятным и проверяемым.</p>
 
-        <div class="claim-grid">
-          <div class="claim-steps">
-            <div class="step">
-              <div class="step-num">1</div>
-              <div>
-                <h3>Створіть Solana-гаманець</h3>
-                <p>Встановіть один із гаманців, що підтримують мережу Solana (список праворуч). Створення займає 1–2 хвилини і є безкоштовним.</p>
-              </div>
+        <div class="case-list">
+          <article class="case">
+            <div class="case-meta">
+              <div><strong data-i18n="caseDateLabel">Дата:</strong> <span data-i18n="caseDateValue">дд.мм.гггг</span></div>
+              <div><strong data-i18n="casePlaceLabel">Место:</strong> <span data-i18n="casePlaceValue">населённый пункт, регион</span></div>
+              <div><strong data-i18n="caseStatusLabel">Статус:</strong> <span data-i18n="caseStatusValue1">проверяется</span></div>
             </div>
-            <div class="step">
-              <div class="step-num">2</div>
-              <div>
-                <h3>Скопіюйте адресу гаманця</h3>
-                <p>У гаманці натисніть «Receive» / «Отримати» та скопіюйте свою публічну адресу (це довгий рядок символів). Це безпечно — адреса потрібна лише для отримання токена.</p>
-              </div>
+            <div>
+              <h3 data-i18n="case1Title">Название / краткое описание инцидента</h3>
+              <p data-i18n="case1Text">Краткое фактическое описание: что произошло, кто пострадал, какие обстоятельства подтверждены. Укажите источники, ссылки на материалы и правовую квалификацию по международному гуманитарному праву (при наличии).</p>
             </div>
-            <div class="step">
-              <div class="step-num">3</div>
-              <div>
-                <h3>Надішліть нам адресу</h3>
-                <p>Надішліть адресу свого гаманця в Telegram <a href="https://t.me/NativeUkrainiantoken" target="_blank" rel="noopener noreferrer">@NativeUkrainiantoken</a> або напишіть нам у X <a href="https://x.com/NativeUAH" target="_blank" rel="noopener noreferrer">@NativeUAH</a>. Ми надішлемо ваш токен.</p>
-              </div>
+            <div class="case-status" data-i18n="caseStatusBadge1">Ожидает верификации</div>
+          </article>
+
+          <article class="case">
+            <div class="case-meta">
+              <div><strong data-i18n="caseDateLabel2">Дата:</strong> <span data-i18n="caseDateValue2">дд.мм.гггг</span></div>
+              <div><strong data-i18n="casePlaceLabel2">Место:</strong> <span data-i18n="casePlaceValue2">населённый пункт, регион</span></div>
+              <div><strong data-i18n="caseStatusLabel2">Статус:</strong> <span data-i18n="caseStatusValue2">подтверждено</span></div>
+            </div>
+            <div>
+              <h3 data-i18n="case2Title">Название / краткое описание инцидента</h3>
+              <p data-i18n="case2Text">Здесь размещается подтверждённое описание события. Добавляйте только проверяемые данные. Личные данные и изображения людей публикуйте лишь при наличии законных оснований и с учётом безопасности.</p>
+            </div>
+            <div class="case-status" data-i18n="caseStatusBadge2">Подтверждено</div>
+          </article>
+
+          <article class="case">
+            <div class="case-meta">
+              <div><strong data-i18n="caseDateLabel3">Дата:</strong> <span data-i18n="caseDateValue3">дд.мм.гггг</span></div>
+              <div><strong data-i18n="casePlaceLabel3">Место:</strong> <span data-i18n="casePlaceValue3">населённый пункт, регион</span></div>
+              <div><strong data-i18n="caseStatusLabel3">Статус:</strong> <span data-i18n="caseStatusValue3">задокументировано</span></div>
+            </div>
+            <div>
+              <h3 data-i18n="case3Title">Название / краткое описание инцидента</h3>
+              <p data-i18n="case3Text">Описание инцидента с перечнем доказательств: документы, свидетельства, открытые источники, медиа-материалы. Избегайте непроверенных утверждений и эмоциональных оценок.</p>
+            </div>
+            <div class="case-status" data-i18n="caseStatusBadge3">Задокументировано</div>
+          </article>
+        </div>
+
+        <div class="placeholder-note">
+          <strong data-i18n="noteStrong">Примечание:</strong> <span data-i18n="noteText">это шаблон реестра. Замените примеры на реальные, проверенные случаи со ссылками на источники.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="container">
+        <div class="section-label" data-i18n="principlesLabel">Принципы работы</div>
+        <h2 data-i18n="principlesTitle">Стандарты документации</h2>
+        <p class="section-lead" data-i18n="principlesLead">Ответственный подход к фиксации военных преступлений так же важен, как и сама фактология. Мы придерживаемся базовых принципов безопасности и достоверности.</p>
+
+        <div class="principles-list">
+          <div class="principle">
+            <div class="principle-num">1</div>
+            <div>
+              <h3 data-i18n="p1Title">Проверка источников</h3>
+              <p data-i18n="p1Text">Публикуем только то, что подтверждается независимыми или официальными источниками.</p>
             </div>
           </div>
-
-          <div class="wallets-card">
-            <h3>Гаманці, що підтримують Solana</h3>
-            <p>Обирайте будь-який зручний. Усі перелічені гаманці безкоштовні та підтримують токени в мережі Solana.</p>
-            <ul class="wallet-list">
-              <li>
-                <div class="wallet-name"><span class="wallet-icon">P</span>Phantom</div>
-                <span class="wallet-tag">iOS · Android · Браузер</span>
-              </li>
-              <li>
-                <div class="wallet-name"><span class="wallet-icon">S</span>Solflare</div>
-                <span class="wallet-tag">iOS · Android · Web</span>
-              </li>
-              <li>
-                <div class="wallet-name"><span class="wallet-icon">B</span>Backpack</div>
-                <span class="wallet-tag">iOS · Android · Браузер</span>
-              </li>
-              <li>
-                <div class="wallet-name"><span class="wallet-icon">T</span>Trust Wallet</div>
-                <span class="wallet-tag">iOS · Android</span>
-              </li>
-              <li>
-                <div class="wallet-name"><span class="wallet-icon">J</span>Jupiter Wallet</div>
-                <span class="wallet-tag">Мобільний</span>
-              </li>
-            </ul>
-            <div class="wallet-note">
-              <strong>Порада:</strong> ніколи не діліться seed-фразою (секретною фразою відновлення) з кимось. Для отримання токена потрібна лише <strong>публічна адреса</strong> гаманця.
+          <div class="principle">
+            <div class="principle-num">2</div>
+            <div>
+              <h3 data-i18n="p2Title">Безопасность людей</h3>
+              <p data-i18n="p2Text">Не раскрываем данные, которые могут подвергнуть пострадавших или свидетелей опасности.</p>
             </div>
-
-            <div class="claim-cta">
-              <p>Готові? Надішліть адресу свого гаманця:</p>
-              <a class="tg-btn" href="https://t.me/CEONativeUkrainianToken" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2.9 9.3c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.9.9.9.6 0 .9-.3 1.3-.7l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8L23.7 3.5c.3-1.2-.5-1.8-1.7-1.5ZM8.5 12.1l11.3-7.1c.6-.3 1.1-.2.7.2l-9.4 8.5-.4 4.2-2.2-5.8Z"/></svg>
-                Написати в Telegram
-              </a>
+          </div>
+          <div class="principle">
+            <div class="principle-num">3</div>
+            <div>
+              <h3 data-i18n="p3Title">Точность формулировок</h3>
+              <p data-i18n="p3Text">Отделяем подтверждённые факты от предположений и всегда указываем статус информации.</p>
+            </div>
+          </div>
+          <div class="principle">
+            <div class="principle-num">4</div>
+            <div>
+              <h3 data-i18n="p4Title">Правовая осторожность</h3>
+              <p data-i18n="p4Text">Материалы публикуются для документации и общественного информирования, а не как самосуд.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SOCIALS -->
-    <section class="socials" id="community">
+    <section id="report">
       <div class="container">
-        <div class="socials-box">
+        <div class="section-label" data-i18n="reportLabel">Сообщить о случае</div>
+        <h2 data-i18n="reportTitle">Отправить информацию</h2>
+        <p class="section-lead" data-i18n="reportLead">Если у вас есть подтверждённые данные о военном преступлении, отправьте их в структурированном виде. Это поможет быстрее проверить и задокументировать событие.</p>
+
+        <div class="report-box">
           <div>
-            <h2>Будьмо на зв'язку</h2>
-            <p>Слідкуйте за новинами, долучайтеся до дискусії та поширюйте ідею.</p>
+            <p><strong style="color: var(--text);" data-i18n="reportListTitle">Что стоит добавить в сообщение:</strong></p>
+            <ul>
+              <li data-i18n="reportLi1">Дата, время и точное место события.</li>
+              <li data-i18n="reportLi2">Описание того, что произошло (факты, без предположений).</li>
+              <li data-i18n="reportLi3">Ссылки на источники или материалы.</li>
+              <li data-i18n="reportLi4">Контакт для обратной связи (по желанию).</li>
+              <li data-i18n="reportLi5">Отметка, можно ли публиковать предоставленную информацию.</li>
+            </ul>
           </div>
-          <div class="social-links">
-            <a class="social-link" href="https://x.com/NativeUAH" target="_blank" rel="noopener noreferrer">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              </span>
-              <span class="label">
-                X (Twitter)
-                <small>@NativeUAH</small>
-              </span>
-            </a>
-            <a class="social-link" href="https://t.me/NativeUkrainiantoken" target="_blank" rel="noopener noreferrer">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 2 2.9 9.3c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.9.9.9.6 0 .9-.3 1.3-.7l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8L23.7 3.5c.3-1.2-.5-1.8-1.7-1.5ZM8.5 12.1l11.3-7.1c.6-.3 1.1-.2.7.2l-9.4 8.5-.4 4.2-2.2-5.8Z"/></svg>
-              </span>
-              <span class="label">
-                Telegram
-                <small>@NativeUkrainiantoken</small>
-              </span>
-            </a>
+          <div class="contact-panel">
+            <h3 data-i18n="contactTitle">Контакты</h3>
+            <p data-i18n="contactText">Замените эти данные на реальные каналы связи вашего проекта.</p>
+            <div class="contact-line">
+              <span>Telegram</span>
+              <a href="https://t.me/RomanMakarLaw" target="_blank" rel="noopener noreferrer">@RomanMakarLaw</a>
+            </div>
+            <div class="contact-line">
+              <span data-i18n="domainLabel">Домен</span>
+              <a href="https://warcrimeswatch.online">warcrimeswatch.online</a>
+            </div>
+            <a class="btn btn-primary" id="reportBtn" href="https://t.me/RomanMakarLaw" target="_blank" rel="noopener noreferrer" data-i18n="reportBtn">Отправить сообщение</a>
           </div>
         </div>
       </div>
@@ -1063,13 +410,12 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-left">
-        <div class="footer-brand">Native <span>Ukrainian</span> Token</div>
-        <p>Інструмент національної консолідації, глибокої дискусії та економічних експериментів. Створено для українців — у країні та по всьому світу.</p>
+        <div class="footer-brand">War Crimes <span>Watch</span></div>
+        <p data-i18n="footerText">Платформа документирования военных преступлений. Материалы публикуются для информирования и фиксации фактов на основе доступных источников.</p>
       </div>
       <div class="footer-right">
-        <div><a href="https://x.com/NativeUAH" target="_blank" rel="noopener noreferrer">x.com/NativeUAH</a></div>
-        <div><a href="https://t.me/NativeUkrainiantoken" target="_blank" rel="noopener noreferrer">t.me/NativeUkrainiantoken</a></div>
-        <div style="margin-top: 10px; color: #7f7a70;">&copy; 2026 Native Ukrainian Token</div>
+        <div>WCW &middot; warcrimeswatch.online</div>
+        <div>&copy; 2026 War Crimes Watch</div>
       </div>
     </div>
   </footer>
@@ -1077,30 +423,209 @@
   <script>
     (function () {
       const root = document.documentElement;
-      const toggle = document.getElementById('themeToggle');
-      const storageKey = 'nut-theme';
+      const themeToggle = document.getElementById('themeToggle');
+      const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+      const themeKey = 'wcw-theme';
+      const langKey = 'wcw-lang';
+
+      const i18n = {
+        ru: {
+          brandTag: 'Учёт. Документы. Память.',
+          navAbout: 'О проекте', navCases: 'Случаи', navPrinciples: 'Принципы', navReport: 'Сообщить',
+          eyebrow: 'Независимая документация',
+          heroTitleA: 'Фиксируем ', heroTitleB: 'военные преступления', heroTitleC: ', чтобы правда имела доказательства.',
+          heroLead: 'War Crimes Watch — платформа для систематического учёта военных преступлений. Мы собираем, структурируем и публикуем информацию на основе проверенных источников, чтобы задокументированные факты работали на справедливость.',
+          heroStatement: 'Военные преступления не имеют срока давности.',
+          heroBtnCases: 'Смотреть случаи', heroBtnPrinciples: 'Наши принципы',
+          stat1Value: 'Факты', stat1Label: 'Только проверенная информация со ссылками на источники и документы.',
+          stat2Value: 'Контекст', stat2Label: 'Каждый случай описывается с датой, местом, обстоятельствами и правовой квалификацией.',
+          stat3Value: 'Ответственность', stat3Label: 'Документация ведётся с уважением к жертвам и презумпцией невиновности.',
+          aboutLabel: 'О проекте', aboutTitle: 'Зачем это нужно',
+          aboutLead: 'Военные преступления не должны исчезать в потоке новостей. Системная документация сохраняет свидетельства, помогает журналистам, правозащитникам и следователям, а также не даёт исказить историю.',
+          card1Title: 'Документирование', card1Text: 'Фиксируем события, обстоятельства, последствия и доступные доказательства в едином структурированном формате.',
+          card2Title: 'Верификация', card2Text: 'Каждая запись сопровождается источниками: официальные отчёты, свидетельства, фото/видео материалы, OSINT-данные.',
+          card3Title: 'Публичный учёт', card3Text: 'Открытый реестр случаев для общества, медиа и правозащитных инициатив.',
+          casesLabel: 'Реестр случаев', casesTitle: 'Задокументированные случаи',
+          casesLead: 'Ниже — структура записей. Добавляйте новые случаи по единому шаблону, чтобы реестр оставался понятным и проверяемым.',
+          caseTag: 'Шаблон записи', caseTag2: 'Шаблон записи', caseTag3: 'Шаблон записи',
+          caseDateLabel: 'Дата:', caseDateLabel2: 'Дата:', caseDateLabel3: 'Дата:',
+          caseDateValue: 'дд.мм.гггг', caseDateValue2: 'дд.мм.гггг', caseDateValue3: 'дд.мм.гггг',
+          casePlaceLabel: 'Место:', casePlaceLabel2: 'Место:', casePlaceLabel3: 'Место:',
+          casePlaceValue: 'населённый пункт, регион', casePlaceValue2: 'населённый пункт, регион', casePlaceValue3: 'населённый пункт, регион',
+          caseStatusLabel: 'Статус:', caseStatusLabel2: 'Статус:', caseStatusLabel3: 'Статус:',
+          caseStatusValue1: 'проверяется', caseStatusValue2: 'подтверждено', caseStatusValue3: 'задокументировано',
+          case1Title: 'Название / краткое описание инцидента', case2Title: 'Название / краткое описание инцидента', case3Title: 'Название / краткое описание инцидента',
+          case1Text: 'Краткое фактическое описание: что произошло, кто пострадал, какие обстоятельства подтверждены. Укажите источники, ссылки на материалы и правовую квалификацию по международному гуманитарному праву (при наличии).',
+          case2Text: 'Здесь размещается подтверждённое описание события. Добавляйте только проверяемые данные. Личные данные и изображения людей публикуйте лишь при наличии законных оснований и с учётом безопасности.',
+          case3Text: 'Описание инцидента с перечнем доказательств: документы, свидетельства, открытые источники, медиа-материалы. Избегайте непроверенных утверждений и эмоциональных оценок.',
+          caseStatusBadge1: 'Ожидает верификации', caseStatusBadge2: 'Подтверждено', caseStatusBadge3: 'Задокументировано',
+          noteStrong: 'Примечание:', noteText: 'это шаблон реестра. Замените примеры на реальные, проверенные случаи со ссылками на источники.',
+          principlesLabel: 'Принципы работы', principlesTitle: 'Стандарты документации',
+          principlesLead: 'Ответственный подход к фиксации военных преступлений так же важен, как и сама фактология. Мы придерживаемся базовых принципов безопасности и достоверности.',
+          p1Title: 'Проверка источников', p1Text: 'Публикуем только то, что подтверждается независимыми или официальными источниками.',
+          p2Title: 'Безопасность людей', p2Text: 'Не раскрываем данные, которые могут подвергнуть пострадавших или свидетелей опасности.',
+          p3Title: 'Точность формулировок', p3Text: 'Отделяем подтверждённые факты от предположений и всегда указываем статус информации.',
+          p4Title: 'Правовая осторожность', p4Text: 'Материалы публикуются для документации и общественного информирования, а не как самосуд.',
+          reportLabel: 'Сообщить о случае', reportTitle: 'Отправить информацию',
+          reportLead: 'Если у вас есть подтверждённые данные о военном преступлении, отправьте их в структурированном виде. Это поможет быстрее проверить и задокументировать событие.',
+          reportListTitle: 'Что стоит добавить в сообщение:',
+          reportLi1: 'Дата, время и точное место события.',
+          reportLi2: 'Описание того, что произошло (факты, без предположений).',
+          reportLi3: 'Ссылки на источники или материалы.',
+          reportLi4: 'Контакт для обратной связи (по желанию).',
+          reportLi5: 'Отметка, можно ли публиковать предоставленную информацию.',
+          contactTitle: 'Контакты', contactText: 'Замените эти данные на реальные каналы связи вашего проекта.',
+          domainLabel: 'Домен', reportBtn: 'Отправить сообщение',
+          footerText: 'Платформа документирования военных преступлений. Материалы публикуются для информирования и фиксации фактов на основе доступных источников.'
+        },
+        en: {
+          brandTag: 'Record. Evidence. Memory.',
+          navAbout: 'About', navCases: 'Cases', navPrinciples: 'Principles', navReport: 'Report',
+          eyebrow: 'Independent documentation',
+          heroTitleA: 'Documenting ', heroTitleB: 'war crimes', heroTitleC: ' so the truth has evidence.',
+          heroLead: 'War Crimes Watch is a platform for the systematic documentation of war crimes. We collect, structure, and publish information based on verified sources so documented facts can serve justice.',
+          heroStatement: 'War crimes have no statute of limitations.',
+          heroBtnCases: 'View cases', heroBtnPrinciples: 'Our principles',
+          stat1Value: 'Facts', stat1Label: 'Only verified information with links to sources and documents.',
+          stat2Value: 'Context', stat2Label: 'Each case includes date, location, circumstances, and legal classification.',
+          stat3Value: 'Responsibility', stat3Label: 'Documentation is handled with respect for victims and presumption of innocence.',
+          aboutLabel: 'About the project', aboutTitle: 'Why it matters',
+          aboutLead: 'War crimes must not disappear in the news cycle. Systematic documentation preserves testimony, supports journalists, human rights defenders, and investigators, and helps prevent history from being distorted.',
+          card1Title: 'Documentation', card1Text: 'We record events, circumstances, consequences, and available evidence in a single structured format.',
+          card2Title: 'Verification', card2Text: 'Every entry is supported by sources: official reports, testimonies, photo/video materials, and OSINT data.',
+          card3Title: 'Public registry', card3Text: 'An open case registry for the public, media, and human rights initiatives.',
+          casesLabel: 'Case registry', casesTitle: 'Documented cases',
+          casesLead: 'Below is the record structure. Add new cases using a single template so the registry remains clear and verifiable.',
+          caseTag: 'Record template', caseTag2: 'Record template', caseTag3: 'Record template',
+          caseDateLabel: 'Date:', caseDateLabel2: 'Date:', caseDateLabel3: 'Date:',
+          caseDateValue: 'dd.mm.yyyy', caseDateValue2: 'dd.mm.yyyy', caseDateValue3: 'dd.mm.yyyy',
+          casePlaceLabel: 'Location:', casePlaceLabel2: 'Location:', casePlaceLabel3: 'Location:',
+          casePlaceValue: 'city/town, region', casePlaceValue2: 'city/town, region', casePlaceValue3: 'city/town, region',
+          caseStatusLabel: 'Status:', caseStatusLabel2: 'Status:', caseStatusLabel3: 'Status:',
+          caseStatusValue1: 'under review', caseStatusValue2: 'confirmed', caseStatusValue3: 'documented',
+          case1Title: 'Title / short incident description', case2Title: 'Title / short incident description', case3Title: 'Title / short incident description',
+          case1Text: 'A brief factual description: what happened, who was affected, and which circumstances are confirmed. Include sources, links to materials, and legal qualification under international humanitarian law (if available).',
+          case2Text: 'Place a confirmed description of the event here. Add only verifiable data. Publish personal data and images of people only when there is a lawful basis and with safety in mind.',
+          case3Text: 'Incident description with a list of evidence: documents, testimonies, open sources, and media materials. Avoid unverified claims and emotional judgments.',
+          caseStatusBadge1: 'Pending verification', caseStatusBadge2: 'Confirmed', caseStatusBadge3: 'Documented',
+          noteStrong: 'Note:', noteText: 'this is a registry template. Replace examples with real, verified cases with source links.',
+          principlesLabel: 'Working principles', principlesTitle: 'Documentation standards',
+          principlesLead: 'A responsible approach to documenting war crimes is as important as the facts themselves. We follow basic principles of safety and reliability.',
+          p1Title: 'Source verification', p1Text: 'We publish only what is supported by independent or official sources.',
+          p2Title: 'People\'s safety', p2Text: 'We do not disclose data that could put victims or witnesses at risk.',
+          p3Title: 'Precise wording', p3Text: 'We separate confirmed facts from assumptions and always indicate the status of information.',
+          p4Title: 'Legal caution', p4Text: 'Materials are published for documentation and public awareness, not as vigilante justice.',
+          reportLabel: 'Report a case', reportTitle: 'Submit information',
+          reportLead: 'If you have confirmed information about a war crime, send it in a structured form. This will help verify and document the event faster.',
+          reportListTitle: 'What to include in your message:',
+          reportLi1: 'Date, time, and exact location of the event.',
+          reportLi2: 'Description of what happened (facts only, no assumptions).',
+          reportLi3: 'Links to sources or materials.',
+          reportLi4: 'Contact details for follow-up (optional).',
+          reportLi5: 'A note on whether the provided information may be published.',
+          contactTitle: 'Contacts', contactText: 'Replace these details with your project\'s real contact channels.',
+          domainLabel: 'Domain', reportBtn: 'Send message',
+          footerText: 'A platform for documenting war crimes. Materials are published to inform and record facts based on available sources.'
+        },
+        ua: {
+          brandTag: 'Облік. Документи. Пам\'ять.',
+          navAbout: 'Про проєкт', navCases: 'Випадки', navPrinciples: 'Принципи', navReport: 'Повідомити',
+          eyebrow: 'Незалежна документація',
+          heroTitleA: 'Фіксуємо ', heroTitleB: 'воєнні злочини', heroTitleC: ', щоб правда мала докази.',
+          heroLead: 'War Crimes Watch — платформа для систематичного обліку воєнних злочинів. Ми збираємо, структуруємо та публікуємо інформацію на основі перевірених джерел, щоб задокументовані факти працювали на справедливість.',
+          heroStatement: 'Воєнні злочини не мають строку давності.',
+          heroBtnCases: 'Переглянути випадки', heroBtnPrinciples: 'Наші принципи',
+          stat1Value: 'Факти', stat1Label: 'Лише перевірена інформація з посиланнями на джерела та документи.',
+          stat2Value: 'Контекст', stat2Label: 'Кожен випадок описується з датою, місцем, обставинами та правовою кваліфікацією.',
+          stat3Value: 'Відповідальність', stat3Label: 'Документація ведеться з повагою до жертв і презумпцією невинуватості.',
+          aboutLabel: 'Про проєкт', aboutTitle: 'Навіщо це потрібно',
+          aboutLead: 'Воєнні злочини не мають зникати в потоці новин. Системна документація зберігає свідчення, допомагає журналістам, правозахисникам і слідчим, а також не дає спотворити історію.',
+          card1Title: 'Документування', card1Text: 'Фіксуємо події, обставини, наслідки та доступні докази в єдиному структурованому форматі.',
+          card2Title: 'Верифікація', card2Text: 'Кожен запис супроводжується джерелами: офіційні звіти, свідчення, фото/відео матеріали, OSINT-дані.',
+          card3Title: 'Публічний облік', card3Text: 'Відкритий реєстр випадків для суспільства, медіа та правозахисних ініціатив.',
+          casesLabel: 'Реєстр випадків', casesTitle: 'Задокументовані випадки',
+          casesLead: 'Нижче — структура записів. Додавайте нові випадки за єдиним шаблоном, щоб реєстр залишався зрозумілим і перевірним.',
+          caseTag: 'Шаблон запису', caseTag2: 'Шаблон запису', caseTag3: 'Шаблон запису',
+          caseDateLabel: 'Дата:', caseDateLabel2: 'Дата:', caseDateLabel3: 'Дата:',
+          caseDateValue: 'дд.мм.рррр', caseDateValue2: 'дд.мм.рррр', caseDateValue3: 'дд.мм.рррр',
+          casePlaceLabel: 'Місце:', casePlaceLabel2: 'Місце:', casePlaceLabel3: 'Місце:',
+          casePlaceValue: 'населений пункт, регіон', casePlaceValue2: 'населений пункт, регіон', casePlaceValue3: 'населений пункт, регіон',
+          caseStatusLabel: 'Статус:', caseStatusLabel2: 'Статус:', caseStatusLabel3: 'Статус:',
+          caseStatusValue1: 'перевіряється', caseStatusValue2: 'підтверджено', caseStatusValue3: 'задокументовано',
+          case1Title: 'Назва / короткий опис інциденту', case2Title: 'Назва / короткий опис інциденту', case3Title: 'Назва / короткий опис інциденту',
+          case1Text: 'Короткий фактичний опис: що сталося, хто постраждав, які обставини підтверджені. Вкажіть джерела, посилання на матеріали та правову кваліфікацію за міжнародним гуманітарним правом (за наявності).',
+          case2Text: 'Тут розміщується підтверджений опис події. Додавайте лише перевірені дані. Особисті дані та зображення людей публікуйте лише за наявності законних підстав і з міркувань безпеки.',
+          case3Text: 'Опис інциденту з переліком доказів: документи, свідчення, відкриті джерела, медіа-матеріали. Уникайте неперевірених тверджень та емоційних оцінок.',
+          caseStatusBadge1: 'Очікує верифікації', caseStatusBadge2: 'Підтверджено', caseStatusBadge3: 'Задокументовано',
+          noteStrong: 'Примітка:', noteText: 'це шаблон реєстру. Замініть приклади на реальні, перевірені випадки з посиланнями на джерела.',
+          principlesLabel: 'Принципи роботи', principlesTitle: 'Стандарти документації',
+          principlesLead: 'Відповідальний підхід до фіксації воєнних злочинів так само важливий, як і сама фактологія. Ми дотримуємося базових принципів безпеки та достовірності.',
+          p1Title: 'Перевірка джерел', p1Text: 'Публікуємо лише те, що підтверджується незалежними або офіційними джерелами.',
+          p2Title: 'Безпека людей', p2Text: 'Не розкриваємо дані, які можуть наражати постраждалих або свідків на небезпеку.',
+          p3Title: 'Точність формулювань', p3Text: 'Відокремлюємо підтверджені факти від припущень і завжди вказуємо статус інформації.',
+          p4Title: 'Правова обережність', p4Text: 'Матеріали публікуються для документації та суспільного інформування, а не як самосуд.',
+          reportLabel: 'Повідомити про випадок', reportTitle: 'Надіслати інформацію',
+          reportLead: 'Якщо ви маєте підтверджені дані про воєнний злочин, надішліть їх у структурованому вигляді. Це допоможе швидше перевірити та задокументувати подію.',
+          reportListTitle: 'Що варто додати до повідомлення:',
+          reportLi1: 'Дата, час і точне місце події.',
+          reportLi2: 'Опис того, що сталося (факти, без припущень).',
+          reportLi3: 'Посилання на джерела або матеріали.',
+          reportLi4: 'Контакт для зворотного зв\'язку (за бажанням).',
+          reportLi5: 'Позначка, чи можна публікувати надану інформацію.',
+          contactTitle: 'Контакти', contactText: 'Замініть ці дані на реальні канали зв\'язку вашого проєкту.',
+          domainLabel: 'Домен', reportBtn: 'Надіслати повідомлення',
+          footerText: 'Платформа документування воєнних злочинів. Матеріали публікуються для інформування та фіксації фактів на основі доступних джерел.'
+        }
+      };
 
       function applyTheme(theme) {
         if (theme === 'light') {
           root.setAttribute('data-theme', 'light');
-          toggle.setAttribute('aria-pressed', 'true');
-          toggle.setAttribute('title', 'Увімкнути темну тему');
+          themeToggle.setAttribute('aria-pressed', 'true');
+          themeToggle.setAttribute('title', 'Switch to dark theme');
+          themeToggle.setAttribute('aria-label', 'Switch to dark theme');
         } else {
           root.removeAttribute('data-theme');
-          toggle.setAttribute('aria-pressed', 'false');
-          toggle.setAttribute('title', 'Увімкнути світлу тему');
+          themeToggle.setAttribute('aria-pressed', 'false');
+          themeToggle.setAttribute('title', 'Switch to light theme');
+          themeToggle.setAttribute('aria-label', 'Switch to light theme');
         }
       }
 
-      let saved = null;
-      try { saved = localStorage.getItem(storageKey); } catch (e) {}
-      applyTheme(saved === 'light' ? 'light' : 'dark');
+      function applyLang(lang) {
+        const dict = i18n[lang] || i18n.ru;
+        document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        langButtons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        const reportBtn = document.getElementById('reportBtn');
+        reportBtn.setAttribute('href', 'https://t.me/RomanMakarLaw');
+        try { localStorage.setItem(langKey, lang); } catch (e) {}
+      }
 
-      toggle.addEventListener('click', function () {
+      let savedTheme = null;
+      let savedLang = null;
+      try { savedTheme = localStorage.getItem(themeKey); } catch (e) {}
+      try { savedLang = localStorage.getItem(langKey); } catch (e) {}
+
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+      applyLang(savedLang === 'en' ? 'en' : (savedLang === 'ua' ? 'ua' : 'ru'));
+
+      themeToggle.addEventListener('click', function () {
         const isLight = root.getAttribute('data-theme') === 'light';
         const next = isLight ? 'dark' : 'light';
         applyTheme(next);
-        try { localStorage.setItem(storageKey, next); } catch (e) {}
+        try { localStorage.setItem(themeKey, next); } catch (e) {}
+      });
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-lang'));
+        });
       });
     })();
   </script>
