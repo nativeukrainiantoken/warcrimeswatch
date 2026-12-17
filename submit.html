@@ -183,12 +183,38 @@
       const status = document.getElementById('status');
       const sendBtn = document.getElementById('sendBtn');
 
+      function buildMessage() {
+        const type = document.getElementById('type').value;
+        const contact = document.getElementById('contact').value.trim();
+        const link = document.getElementById('link').value.trim();
+        const description = document.getElementById('description').value.trim();
+        const file = document.getElementById('file').files[0];
+        return [
+          'Материал для WCW',
+          'Тип: ' + type,
+          'Контакт: ' + (contact || '-'),
+          'Ссылка: ' + (link || '-'),
+          '',
+          'Описание:',
+          (description || '-'),
+          file ? ('\n[Файл выбран: ' + file.name + ' — прикрепите его вручную в Telegram]') : ''
+        ].join('\n');
+      }
+
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         status.className = 'status';
         if (!SUBMIT_ENDPOINT) {
-          status.classList.add('err');
-          status.textContent = 'Загрузка через сайт пока не подключена. Отправьте материал через Telegram (кнопка справа) или укажите ссылку модератору.';
+          const msg = buildMessage();
+          try {
+            await navigator.clipboard.writeText(msg);
+            status.classList.add('ok');
+            status.textContent = 'Текст заявки скопирован. Откроется Telegram — вставьте сообщение и при необходимости прикрепите файл.';
+          } catch (err) {
+            status.textContent = 'Скопируйте текст заявки и отправьте в Telegram вручную.';
+            window.prompt('Скопируйте текст и отправьте в Telegram:', msg);
+          }
+          window.open('https://t.me/RomanMakarLaw', '_blank', 'noopener');
           return;
         }
         sendBtn.disabled = true;
